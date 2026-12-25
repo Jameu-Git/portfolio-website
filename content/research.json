@@ -1,0 +1,15 @@
+{
+  "items": [
+    {
+      "title": "Title of a thesis or paper",
+      "context": "Sample entry",
+      "dates": "2024",
+      "text": "One paragraph in plain words: the question, how it was tested and what tools were used.",
+      "tools": [
+        "Python",
+        "NumPy"
+      ],
+      "show": true
+    }
+  ]
+}

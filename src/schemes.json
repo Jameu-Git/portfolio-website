@@ -1,0 +1,74 @@
+{
+  "Teal and coral": {
+    "ground": "#0d2126",
+    "panel": "#15323a",
+    "line": "#26434a",
+    "text": "#a9c0c2",
+    "bright": "#f0f6f4",
+    "accent": "#ff8a6e",
+    "tag": "#7fb0b4",
+    "glow": "70 190 200",
+    "wall": "#285861",
+    "tones": "#123038 #c9503c #ff8568 #609a9e"
+  },
+  "Teal and cyan": {
+    "ground": "#0d2126",
+    "panel": "#15323a",
+    "line": "#26434a",
+    "text": "#a9c0c2",
+    "bright": "#f0f6f4",
+    "accent": "#5eead4",
+    "tag": "#7fb0b4",
+    "glow": "70 190 200",
+    "wall": "#285861",
+    "tones": "#123038 #23857e #5eead4 #5d8f97"
+  },
+  "Navy and cyan": {
+    "ground": "#0f172a",
+    "panel": "#172033",
+    "line": "#26324a",
+    "text": "#94a3b8",
+    "bright": "#e2e8f0",
+    "accent": "#5eead4",
+    "tag": "#8291a7",
+    "glow": "36 97 255",
+    "wall": "#394f7c",
+    "tones": "#1b2b4d #2b7f8c #5eead4 #64789b"
+  },
+  "Forest and butter": {
+    "ground": "#10201a",
+    "panel": "#193128",
+    "line": "#2a463a",
+    "text": "#adc1b4",
+    "bright": "#f3f5ea",
+    "accent": "#f4d06f",
+    "tag": "#8ab29c",
+    "glow": "90 190 130",
+    "wall": "#2f5b47",
+    "tones": "#16352a #a07a2c #f4d06f #6f9c84"
+  },
+  "Plum and apricot": {
+    "ground": "#1c1424",
+    "panel": "#2b2036",
+    "line": "#41324f",
+    "text": "#c0b3c9",
+    "bright": "#f7f1f8",
+    "accent": "#ffb574",
+    "tag": "#a78fbd",
+    "glow": "165 105 215",
+    "wall": "#5b4570",
+    "tones": "#33214a #ad5f3e #ffb574 #8f7aa6"
+  },
+  "Charcoal and sky": {
+    "ground": "#1a1816",
+    "panel": "#292521",
+    "line": "#3d3732",
+    "text": "#bcb4aa",
+    "bright": "#f6f2ec",
+    "accent": "#8ecbff",
+    "tag": "#a89c8b",
+    "glow": "190 155 115",
+    "wall": "#5a4c3d",
+    "tones": "#2c2723 #3f7fb0 #8ecbff #9a8c7a"
+  }
+}

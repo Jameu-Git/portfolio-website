@@ -1,0 +1,300 @@
+# Describes the editing forms shown at app.pagescms.org.
+# The names here match the keys that build.js reads from content/.
+media:
+  input: uploads
+  output: /uploads
+  rename: safe
+
+content:
+  - name: profile
+    label: About you
+    type: file
+    path: content/profile.json
+    fields:
+      - name: name
+        label: Name
+        type: string
+        required: true
+      - name: role
+        label: Job title
+        type: string
+        required: true
+        description: Shown under your name.
+      - name: tagline
+        label: One line about you
+        type: string
+        description: Shown under your job title. About ten words.
+      - name: photo
+        label: Photo
+        type: image
+        description: JPG, PNG or WebP. A plain photo without a round crop works best.
+        options:
+          extensions: [jpg, jpeg, png, webp]
+          maxsize: 2MB
+      - name: zoom
+        label: Crop closer
+        type: number
+        default: 1
+        description: 1 shows the whole photo, 1.4 crops in, 2 is the closest.
+        options:
+          min: 1
+          max: 2
+      - name: about
+        label: About
+        type: text
+        required: true
+        description: Leave an empty line between paragraphs. Put two stars around words to make them stand out, `**like this**`.
+      - name: contact
+        label: What you are looking for
+        type: text
+        description: One sentence, shown in the Contact section before your email address.
+      - name: email
+        label: Email
+        type: string
+        description: Anyone can see this, so use an address you are happy to make public.
+        pattern:
+          regex: '^([^\s@]+@[^\s@]+\.[^\s@]+)?$'
+          message: Enter an address like name@example.com
+      - name: github
+        label: GitHub link
+        type: string
+        pattern:
+          regex: '^(https://\S+)?$'
+          message: Start with https://
+      - name: linkedin
+        label: LinkedIn link
+        type: string
+        pattern:
+          regex: '^(https://\S+)?$'
+          message: Start with https://
+      - name: resume
+        label: Resume
+        type: file
+        description: PDF. Leave out your home address and phone number, because anyone can open it.
+        options:
+          extensions: [pdf]
+          maxsize: 5MB
+      - name: summary
+        label: Summary for search and link previews
+        type: text
+        description: One sentence. Appears in Google and when someone shares your link.
+        options:
+          maxlength: 200
+
+  - name: experience
+    label: Experience
+    type: file
+    path: content/experience.json
+    fields:
+      - name: items
+        label: Jobs and internships
+        type: object
+        description: Newest first. You can reorder them here.
+        list:
+          collapsible:
+            collapsed: true
+            summary: '{fields.title}, {fields.place}'
+        fields:
+          - name: title
+            label: Job title
+            type: string
+            required: true
+          - name: place
+            label: Company
+            type: string
+          - name: dates
+            label: Dates
+            type: string
+            description: For example, 2022 to 2026.
+          - name: text
+            label: What you did
+            type: text
+            description: One or two sentences.
+          - name: tools
+            label: Tools used
+            type: string
+            list: true
+          - name: show
+            label: Show on the site
+            type: boolean
+            default: true
+
+  - name: projects
+    label: Projects
+    type: file
+    path: content/projects.json
+    fields:
+      - name: items
+        label: Projects
+        type: object
+        description: Every project here is on the All Projects page, newest year first. Drag to change the order on the front page.
+        list:
+          collapsible:
+            collapsed: true
+            summary: '{fields.title}, {fields.year}'
+        fields:
+          - name: title
+            label: Project name
+            type: string
+            required: true
+          - name: line
+            label: One-line description
+            type: string
+            required: true
+            description: Shown on the All Projects page. About ten words.
+          - name: year
+            label: Year
+            type: string
+            pattern:
+              regex: '^(\d{4})?$'
+              message: Four digits, such as 2026
+          - name: front
+            label: Show on the front page
+            type: boolean
+            default: false
+            description: Switch on for your best projects. Three to five works well.
+          - name: text
+            label: Front page description
+            type: text
+            description: Two or three sentences. If this is empty, the front page uses the one-line description.
+          - name: tools
+            label: Tools used
+            type: string
+            list: true
+          - name: image
+            label: Picture
+            type: image
+            description: Used on the front page. A wide screenshot works best. Without one, the project's initials are shown.
+            options:
+              extensions: [jpg, jpeg, png, webp]
+              maxsize: 1MB
+          - name: link
+            label: Link
+            type: string
+            description: Such as its GitHub page. Clicking the project on the front page opens this.
+            pattern:
+              regex: '^(https://\S+)?$'
+              message: Start with https://
+          - name: link2
+            label: Second link
+            type: string
+            description: Optional. It appears under the first link on the All Projects page.
+            pattern:
+              regex: '^(https://\S+)?$'
+              message: Start with https://
+          - name: group
+            label: Group project
+            type: boolean
+            default: false
+            description: Adds a "Group project" line.
+          - name: building
+            label: Still building this
+            type: boolean
+            default: false
+            description: Adds a "Building now" label.
+          - name: show
+            label: Show on the site
+            type: boolean
+            default: true
+            description: Switch off to hide a project from both pages without deleting it.
+
+  - name: research
+    label: Research
+    type: file
+    path: content/research.json
+    fields:
+      - name: items
+        label: Theses and papers
+        type: object
+        description: Newest first. You can reorder them here.
+        list:
+          collapsible:
+            collapsed: true
+            summary: '{fields.title}'
+        fields:
+          - name: title
+            label: Title
+            type: string
+            required: true
+          - name: context
+            label: Type of work, and who with
+            type: string
+            description: For example, B.Sc. thesis with a co-author's name.
+          - name: dates
+            label: Dates
+            type: string
+          - name: text
+            label: Summary
+            type: text
+            required: true
+            description: The question, what you did, and what you found. Write for someone outside the field.
+          - name: tools
+            label: Tools used
+            type: string
+            list: true
+          - name: link
+            label: Link
+            type: string
+            description: Optional. The paper, report or code. Clicking the title opens it.
+            pattern:
+              regex: '^(https://\S+)?$'
+              message: Start with https://
+          - name: show
+            label: Show on the site
+            type: boolean
+            default: true
+            description: Switch off to hide it without deleting it.
+
+  - name: education
+    label: Education
+    type: file
+    path: content/education.json
+    fields:
+      - name: items
+        label: Degrees and certificates
+        type: object
+        description: Newest first. You can reorder them here.
+        list:
+          collapsible:
+            collapsed: true
+            summary: '{fields.title}, {fields.place}'
+        fields:
+          - name: title
+            label: Degree or certificate
+            type: string
+            required: true
+          - name: place
+            label: University, college or school
+            type: string
+          - name: dates
+            label: Years
+            type: string
+            description: For example, 2023 to 2026.
+          - name: text
+            label: Details
+            type: text
+            description: Optional. Your group, result or thesis.
+          - name: show
+            label: Show on the site
+            type: boolean
+            default: true
+
+  - name: colors
+    label: Colors
+    type: file
+    path: content/colors.json
+    fields:
+      - name: scheme
+        label: Color scheme
+        type: select
+        required: true
+        default: Teal and coral
+        description: Changes both pages, your portrait drawings and the glow. Visitors only see the one you pick.
+        options:
+          values:
+            - Teal and coral
+            - Teal and cyan
+            - Navy and cyan
+            - Forest and butter
+            - Plum and apricot
+            - Charcoal and sky

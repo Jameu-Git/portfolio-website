@@ -1,0 +1,13 @@
+{
+  "name": "Jameu Islam",
+  "role": "Software and Web Projects",
+  "tagline": "Curious about software, from web apps to machine learning.",
+  "photo": "/uploads/portrait.svg",
+  "zoom": 1,
+  "about": "This is the public copy of my portfolio. The code and projects are real, while the portrait, contact details, education and research are **samples**.\n\nThe projects range from a hospital management app and a 3D driving game to things you can try in a browser, like **Heist School**, a puzzle game about web security, and **Ballpark**, a calculator for uncertain numbers.\n\nI like taking something complicated and turning it into something people can try for themselves.",
+  "contact": "This is where a line about the kind of work you want would go.",
+  "email": "you@example.com",
+  "github": "https://github.com/Jameu-Git",
+  "linkedin": "https://www.linkedin.com/in/your-name/",
+  "summary": "The public copy of a portfolio site by Jameu Islam, with real projects and sample personal details."
+}
