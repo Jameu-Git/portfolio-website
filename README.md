@@ -54,6 +54,7 @@ Then open http://localhost:8000. To see which details are still missing, build w
 |---|---|
 | Text, photo, links or resume | The **About you** form |
 | Which projects are on the front page | The **Projects** form, "Show on the front page" |
+| The link to the other projects | The **Projects** form, "Link under your projects" |
 | Colors | The **Colors** form, or `src/schemes.json` to edit a scheme |
 | Layout and spacing | `src/page.html`, `src/projects.html` and `src/style.css` |
 

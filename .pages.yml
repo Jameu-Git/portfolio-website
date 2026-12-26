@@ -131,6 +131,12 @@ content:
     type: file
     path: content/projects.json
     fields:
+      - name: more
+        label: Link under your projects
+        type: string
+        description: The words that lead to the All Projects page. If this is empty, it says "View Full Project Archive".
+        options:
+          maxlength: 30
       - name: items
         label: Projects
         type: object

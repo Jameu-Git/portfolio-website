@@ -1,5 +1,5 @@
 /* The colours come from schemes.json: build.js puts the one chosen in the Colors form above this line.
-   ground: page background, panel: highlighted cards, line: thin lines, text and bright: words,
+   ground: page background, panel: behind pictures, lift: highlighted cards, the panel color made see-through, line: thin lines, text and bright: words,
    accent: the highlight, tag: small labels, glow: the light around the cursor,
    wall: the light behind a see-through portrait, tones: the drawings, from shadow to highlight. */
 :root {
@@ -28,13 +28,16 @@ a:hover { color: var(--bright); }
 .skip { position: absolute; left: 16px; top: -80px; z-index: 10; background: var(--bright); color: var(--ground); padding: 12px 18px; }
 .skip:focus { top: 16px; }
 
-/* The light around the cursor, drawn by glow.js. It lies over the page, under the left column, and never blocks a click. */
-.glow {
-  position: fixed; left: -616px; top: -616px; z-index: 8; width: 1232px; height: 1232px; pointer-events: none;
-  mix-blend-mode: lighten; /* it only ever brightens, so it cannot dull the text and highlights under it */
-  opacity: 0; transition: opacity .4s; will-change: transform;
+/* The light around the cursor, drawn by glow.js. It is part of the page background, so it lies under every word, picture
+   and tag and never changes their colors. The sticky table heading repeats it, because it covers the page.
+   The veil hides the light until the mouse moves, then clears. */
+@property --veil { syntax: "<color>"; inherits: false; initial-value: transparent; }
+.glow, .glow thead th {
+  --veil: var(--ground);
+  background: linear-gradient(var(--veil), var(--veil)), var(--beam) no-repeat -2000px 0 / 1232px, var(--ground);
+  transition: --veil .4s;
 }
-.glow.on { opacity: 1; }
+.glow.on, .glow.on thead th { --veil: transparent; }
 
 /* Layout: the left column stays, the right column scrolls */
 .page {
@@ -51,7 +54,7 @@ a:hover { color: var(--bright); }
 .side {
   position: sticky;
   top: 0;
-  z-index: 9; /* above the glow, so the light passes behind the portrait and leaves its colours alone */
+  z-index: 9;
   height: 100vh;
   height: 100dvh;
   padding: clamp(32px, 9.6vh, 96px) 0 clamp(24px, 6vh, 64px);
@@ -149,7 +152,7 @@ b { font-weight: 500; }
 @media (hover: hover) {
   ol:has(.open):hover .entry { opacity: .5; }
   ol:has(.open) .entry:hover { opacity: 1; }
-  .entry:has(.open):hover::before { background: var(--panel); box-shadow: inset 0 1px 0 var(--line); }
+  .entry:has(.open):hover::before { background: var(--lift); box-shadow: inset 0 1px 0 var(--line); }
   .entry:has(.open):hover .pills li { background: var(--ground); }
   .entry:has(.open):hover .context { color: var(--text); }
   .entry:hover .open { color: var(--accent); }
@@ -162,9 +165,27 @@ b { font-weight: 500; }
 }
 
 /* The link under the front page projects */
-.more { margin-top: 52px; font-weight: 600; }
-.more a { color: var(--bright); text-decoration: none; }
-.more a:hover { color: var(--accent); }
+.more { margin-top: 48px; font-size: 15px; font-weight: 600; }
+.more a { position: relative; display: inline-block; max-width: 100%; padding: 10px 20px; border-radius: 99px; color: var(--accent); line-height: 24px; text-decoration: none; transition: background .2s; }
+.more a::before { content: ""; position: absolute; inset: 0; border: 1px solid; border-radius: inherit; }
+.more a:hover { background: var(--pill); }
+.more .icon { width: 15px; height: 15px; }
+.words { display: inline-block; }
+
+/* Its entrance, started by more.js: the arrow crosses and uncovers the words, the outline runs along the top and the bottom
+   until both ends meet. When they are 3/5 of the way, the letters start to change color from left to right */
+.wait .words { clip-path: inset(-4px 100% -4px 0); }
+.wait a::before { clip-path: inset(0 100% 0 0); }
+.wait .icon { transform: translateX(var(--run)); }
+.wait .icon, .play .icon { transition: none; }
+.play .words { animation: uncover .65s cubic-bezier(.6, 0, .15, 1) backwards; }
+.play .icon { animation: cross .65s cubic-bezier(.6, 0, .15, 1) backwards; }
+.play a::before { animation: enclose .75s cubic-bezier(.45, 0, .55, 1) .15s backwards; }
+.play .words span { animation: color .2s calc(.57s + var(--at) * .3s) backwards; }
+@keyframes uncover { from { clip-path: inset(-4px 100% -4px 0); } to { clip-path: inset(-4px 0 -4px 0); } }
+@keyframes cross { from { transform: translateX(var(--run)); } }
+@keyframes enclose { from { clip-path: inset(0 100% 0 0); } to { clip-path: inset(0); } }
+@keyframes color { from { color: var(--bright); } }
 
 /* The All Projects page */
 .all { max-width: 1280px; margin: auto; padding: clamp(48px, 11vh, 96px) clamp(18px, 4vw, 48px) 96px; }
@@ -277,6 +298,7 @@ tbody tr:nth-child(n+8) { --turn: 10; }
   .col { padding-top: 26px; }
   section { padding-bottom: 72px; }
   .entry + .entry { margin-top: 44px; }
+  .open::after, .entry:has(.open)::before { inset-inline: -18px; }
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -290,7 +312,8 @@ tbody tr:nth-child(n+8) { --turn: 10; }
   :root { --ground: #fff; --panel: #fff; --line: #bbb; --text: #222; --bright: #000; --accent: #000; --tag: #444; --pill: #fff; --pill-text: #444; color-scheme: light; }
   .page { display: block; }
   .side { position: static; height: auto; padding: 0 0 16px; }
-  .pic, .cap, .nav, .aside, .glow { display: none; }
+  .pic, .cap, .nav, .aside { display: none; }
+  .glow, .glow thead th { background: none; }
   .col { padding: 0; }
   section, #contact { padding-bottom: 20px; min-height: 0; }
   .entry, tbody tr { break-inside: avoid; }

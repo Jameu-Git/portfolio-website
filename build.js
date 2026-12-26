@@ -49,6 +49,9 @@ const schemes = JSON.parse(fs.readFileSync(path.join(root, 'src', 'schemes.json'
 const wanted = clean(read('colors').scheme), scheme = schemes[wanted] ? wanted : Object.keys(schemes)[0];
 if (wanted && wanted !== scheme) notes.push(`There is no colour scheme called "${wanted}", so ${scheme} was used`);
 const colours = schemes[scheme];
+/* A highlighted card is see-through, so the light around the cursor shows in it. Over the plain page it looks like the panel color. */
+const parts = hex => [1, 3, 5].map(i => parseInt(hex.slice(i, i + 2), 16)), solid = .15;
+colours.lift = `rgb(${parts(colours.panel).map((v, i) => Math.round(parts(colours.ground)[i] + (v - parts(colours.ground)[i]) / solid)).join(' ')} / ${solid})`;
 
 /* ---------- pieces of the page ---------- */
 const me = read('profile'), jobs = shown(read('experience')), all = shown(read('projects'));
@@ -142,7 +145,7 @@ const section = (id, title, items, make, after = '') => {
     </section>` : '';
 };
 const experience = section('experience', 'Experience', jobs, job);
-const more = all.length > work.length ? `\n      <p class="more"><a href="/projects/">View Full Project Archive${right}</a></p>` : '';
+const more = all.length > work.length ? `\n      <p class="more"><a href="/projects/"><span class="words">${esc(read('projects').more) || 'View Full Project Archive'}</span>${right}</a></p>` : '';
 const projects = section('projects', 'Projects', work, project, more);
 const research = section('research', 'Research', studies, study);
 const education = section('education', 'Education', schools, school);
@@ -202,7 +205,7 @@ fs.mkdirSync(out, { recursive: true });
 for (const old of fs.readdirSync(out)) fs.rmSync(path.join(out, old), { recursive: true, force: true });
 fs.writeFileSync(path.join(out, 'style.css'), `:root {\n${Object.entries(colours).map(([k, v]) => `  --${k}: ${v};`).join('\n')}\n}\n\n` + fs.readFileSync(path.join(root, 'src', 'style.css'), 'utf8'));
 fs.writeFileSync(path.join(out, 'icon.svg'), fill('icon.svg', colours));
-for (const file of ['script.js', 'glow.js', ...(draft ? ['photo-placeholder.svg'] : [])]) fs.copyFileSync(path.join(root, 'src', file), path.join(out, file));
+for (const file of ['script.js', 'glow.js', 'more.js', ...(draft ? ['photo-placeholder.svg'] : [])]) fs.copyFileSync(path.join(root, 'src', file), path.join(out, file));
 if (fs.existsSync(path.join(root, 'uploads'))) fs.cpSync(path.join(root, 'uploads'), path.join(out, 'uploads'), { recursive: true, filter: f => path.basename(f) !== '.gitkeep' });
 fs.writeFileSync(path.join(out, 'index.html'), page);
 if (archive) {
