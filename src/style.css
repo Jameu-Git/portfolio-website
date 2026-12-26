@@ -62,11 +62,14 @@ a:hover { color: var(--bright); }
 .col { padding: clamp(32px, 9.6vh, 96px) 0 12vh; }
 
 /* Portrait */
-.pic { all: unset; cursor: pointer; display: block; position: relative; width: clamp(130px, 21vh, 210px); aspect-ratio: 5 / 6; overflow: hidden; }
+.pic { all: unset; cursor: pointer; display: block; position: relative; width: clamp(130px, 21vh, 210px); aspect-ratio: 5 / 6; }
 .pic:focus-visible { outline: 3px solid var(--accent); outline-offset: 4px; }
-/* the edges melt into the page. This sits inside the button so its focus outline stays whole. */
+/* the edges melt into the page. This sits inside the button so its focus outline stays whole.
+   The clear border makes the mask larger than the picture. At equal sizes, rounding to whole pixels
+   can leave one row of the picture unmasked, which flashes as a bright line while it moves. */
 .soft {
-  position: absolute; inset: 0; overflow: hidden;
+  position: absolute; inset: -4px; border: 4px solid transparent; overflow: hidden;
+  mask-origin: padding-box; mask-repeat: no-repeat;
   --side: rgb(0 0 0 / 0) 0%, rgb(0 0 0 / 0.06) 1.1%, rgb(0 0 0 / 0.22) 2.1%, rgb(0 0 0 / 0.5) 3.5%, rgb(0 0 0 / 0.78) 4.9%, rgb(0 0 0 / 0.94) 6%, rgb(0 0 0 / 1) 7%;
   mask-image: linear-gradient(to right, var(--side)), linear-gradient(to left, var(--side)), linear-gradient(to bottom, var(--side)), linear-gradient(to top, rgb(0 0 0 / 0) 0%, rgb(0 0 0 / 0.06) 2.5%, rgb(0 0 0 / 0.22) 5.1%, rgb(0 0 0 / 0.5) 8.5%, rgb(0 0 0 / 0.78) 11.9%, rgb(0 0 0 / 0.94) 14.4%, rgb(0 0 0 / 1) 17%);
   mask-composite: intersect;
