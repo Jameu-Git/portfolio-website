@@ -80,6 +80,13 @@ content:
         description: One sentence. Appears in Google and when someone shares your link.
         options:
           maxlength: 200
+      - name: share
+        label: Picture for shared links
+        type: image
+        description: JPG or PNG, 1200 by 630 pixels. Shown when someone shares your link. If this is empty, your photo is used.
+        options:
+          extensions: [jpg, jpeg, png]
+          maxsize: 1MB
 
   - name: experience
     label: Experience

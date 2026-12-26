@@ -157,8 +157,9 @@ const contact = [rich(me.contact), email ? `The quickest way to reach me is <a h
 
 /* Vercel provides the site's address while building, which link previews need */
 const host = process.env.VERCEL_PROJECT_PRODUCTION_URL;
+const share = upload(me.share, 'the picture for shared links'), preview = share || upload(me.photo, 'the photo');
 const social = at => host ? `<link rel="canonical" href="https://${esc(host)}${at}">
-<meta property="og:url" content="https://${esc(host)}${at}">${upload(me.photo, 'the photo') ? `\n<meta property="og:image" content="https://${esc(host)}${photo}">` : ''}` : '';
+<meta property="og:url" content="https://${esc(host)}${at}">${preview ? `\n<meta property="og:image" content="https://${esc(host)}${preview}">` : ''}${share ? `\n<meta property="og:image:alt" content="${name}, portfolio">\n<meta name="twitter:card" content="summary_large_image">` : ''}` : '';
 
 /* ---------- the All projects page ---------- */
 const year = p => parseInt(p.year, 10) || 0;
